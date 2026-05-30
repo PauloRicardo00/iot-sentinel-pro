@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT Sentinel Pro — Telemetria Industrial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon">⬡</span>
+      <span class="brand-name">Sentinel<strong>Pro</strong></span>
+    </div>
+
+    <div class="sidebar-section-title">PROVISIONAR SENSOR</div>
+
+    <div class="form-group">
+      <label for="inputNome">Identificação do Ativo</label>
+      <input type="text" id="inputNome" placeholder="Ex: Termopar Forno 01" maxlength="40" />
+    </div>
+
+    <div class="form-group">
+      <label for="inputTipo">Grandeza Técnica (Tipo)</label>
+      <select id="inputTipo">
+        <option value="">Selecione a telemetria…</option>
+        <option value="Temperatura">🌡 Temperatura (°C)</option>
+        <option value="Pressão">⊕ Pressão (Bar)</option>
+        <option value="Umidade">💧 Umidade (%)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="inputValor">Valor Operacional Corrente</label>
+      <div class="input-unit-wrap">
+        <input type="number" id="inputValor" value="0.0" step="0.1" />
+        <span class="unit-badge" id="unitBadge">—</span>
+      </div>
+    </div>
+
+    <button class="btn-inject" id="btnAdicionar" onclick="adicionarSensor()">
+      <span>⚡</span> Injetar na Planta
+    </button>
+
+    <div class="sidebar-stats">
+      <div class="stat-pill">
+        <span class="stat-label">Total</span>
+        <span class="stat-value" id="statTotal">0</span>
+      </div>
+      <div class="stat-pill critical-pill">
+        <span class="stat-label">Críticos</span>
+        <span class="stat-value" id="statCriticos">0</span>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">Planta Industrial — Unidade 01</div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1>Painel de Telemetria Operacional</h1>
+        <p>Monitoramento preditivo e análise de ativos em tempo real | Indústria 4.0</p>
+      </div>
+      <div class="alert-badge" id="alertBadge">
+        <span class="pulse-dot"></span> SISTEMA NORMAL
+      </div>
+    </header>
+
+    <div class="limits-bar">
+      <span>⚠ Limites de Risco:</span>
+      <span>🌡 Temp: &gt;50°C</span>
+      <span>⊕ Pressão: &gt;100 Bar</span>
+      <span>💧 Umidade: &lt;30% ou &gt;80%</span>
+    </div>
+
+    <section class="section-label">
+      <span class="section-icon">◈</span> DISPOSITIVOS EM CAMPO
+    </section>
+
+    <div class="cards-grid" id="cardsGrid">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">⬡</div>
+        <p>Nenhum sensor provisionado.</p>
+        <p>Adicione ativos pelo painel lateral.</p>
+      </div>
+    </div>
+
+    <section class="section-label" style="margin-top: 2rem;">
+      <span class="section-icon">▤</span> ANÁLISE CONSOLIDADA DAS MÉDIAS DA PLANTA
+    </section>
+
+    <div class="chart-container">
+      <canvas id="chartMedias"></canvas>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
